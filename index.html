@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.6 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 7.6: Tools for Truth: Verification Techniques</div>
+            <div class="lesson-info">Chapter 7: AI in Media | Lab Day | Practical Verification Skills</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> Students learn and practice professional verification techniques. The lesson introduces lateral reading (searching for information <em>about</em> a source rather than evaluating content <em>within</em> it), reverse image search, and the SIFT method (Stop, Investigate, Find, Trace). Students practice these techniques through a verification challenge applying SIFT to hypothetical claims, then explore how AI can assist with—but not replace—verification. The lesson emphasizes that verification is a habit to build, not just a skill to learn, and students create personal verification commitments. Key principles include "fighting fire with fire" (the internet enables both misinformation and verification) and "no information in isolation" (context and corroboration are essential).
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research standards, social studies skills, and technology applications through hands-on verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.7</div>
+                        <div class="standard-description">Evaluate the relevance and reliability of sources for a research project.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn systematic approaches to evaluating source reliability: lateral reading to investigate sources, SIFT method to trace claims, and reverse image search to verify visual content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.8</div>
+                        <div class="standard-description">Synthesize information from a variety of sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Lateral reading and the "Find better coverage" step of SIFT require students to synthesize information from multiple sources rather than evaluating content in isolation.</div>
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.113.41.c.21</div>
+                        <div class="standard-description">Analyze information by sequencing, categorizing, identifying cause-and-effect relationships, comparing, contrasting, finding the main idea, summarizing, making generalizations and predictions, and drawing inferences and conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students analyze claims through the SIFT method—identifying sources, tracing origins, comparing coverage across outlets, and drawing conclusions about reliability.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.126.12.c.4</div>
+                        <div class="standard-description">Evaluate the accuracy, relevance, appropriateness, comprehensiveness, and bias of electronic information sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students practice evaluating electronic sources through lateral reading, reverse image search, and systematic SIFT analysis—learning that evaluation requires going outside the source itself.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and speaking/listening standards through verification practice and collaborative analysis.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate information from multiple sources through lateral reading and the SIFT method—using text, images, and source reputation data to verify claims.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, using advanced searches effectively; assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn to gather information about sources (lateral reading), assess source limitations, and recognize that no single source—including AI—can substitute for verification across multiple sources.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.2</div>
+                        <div class="standard-description">Integrate multiple sources of information presented in diverse formats and media in order to make informed decisions and solve problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The verification challenge requires integrating text claims, image analysis, source reputation, and multiple perspectives to make informed judgments about reliability.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research standards and information literacy through hands-on verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.4.1</div>
+                        <div class="standard-description">Conduct research to answer a question, drawing on multiple authoritative sources, and generating additional questions for further research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students conduct mini-research through lateral reading—searching for information about sources, drawing on multiple perspectives, and recognizing when additional verification is needed.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.5.1</div>
+                        <div class="standard-description">Integrate diverse digital media to build and present knowledge.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate diverse media—text sources, image verification tools, AI assistance—to build knowledge about claim reliability and present their verification process.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.R.2.4</div>
+                        <div class="standard-description">Evaluate an author's use of rhetoric and argument structure.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The lesson teaches that evaluating rhetoric within a source is insufficient—students must go outside to verify the source itself, a more fundamental form of evaluation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and reading informational text standards through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12R7</div>
+                        <div class="standard-description">Integrate and evaluate content presented in diverse formats and media, including visually as well as in words.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate text-based source evaluation with visual verification (reverse image search), learning to evaluate content across formats.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W7</div>
+                        <div class="standard-description">Conduct research projects to answer a question or solve a problem; synthesize multiple sources, demonstrating understanding of the subject.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The verification challenge is a mini-research project: students apply SIFT to answer the question "Is this claim reliable?" by synthesizing information from multiple sources.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative sources, assess the usefulness of each source, and integrate information selectively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn to assess source usefulness through lateral reading—determining reliability before investing time in reading content.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses reading informational text and research standards through practical verification techniques.
+                    </div>
+                    
+                    <h3>Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.11-12.J</div>
+                        <div class="standard-description">Acquire and use accurately general academic and domain-specific words and phrases, sufficient for reading, writing, speaking, and listening at the college and career readiness level.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students acquire domain-specific vocabulary: lateral reading, SIFT method, reverse image search, verification commitment—terms that enable precise discussion of information literacy.</div>
+                    </div>
+                    
+                    <h3>Research</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.4.11-12.W</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, assess the strengths and limitations of each source, and integrate information to maintain the flow of ideas.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students gather information about sources through lateral reading, assess limitations (including AI's limitations as a verification tool), and integrate findings to make reliability judgments.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research standards and inquiry skills through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.RI.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate multiple sources (text, images, source reputation data) in multiple formats to solve the problem: "Is this claim reliable?"</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12.W.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students assess source limitations through lateral reading and learn that AI assistance, while helpful, has significant limitations for verification.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and reading informational text standards through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate text sources, visual verification, and AI assistance to address the question of claim reliability—learning that no single source is sufficient.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative sources; assess the usefulness of each source; integrate information selectively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The SIFT method teaches students to gather information from multiple sources, assess usefulness through lateral reading, and integrate findings selectively.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and reading informational text standards through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12RI7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate information from text sources, image verification, and AI assistance to address verification questions—learning the principle "no information in isolation."</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12W8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, using advanced searches effectively; assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students use lateral reading as an advanced search strategy, gathering information about sources and assessing limitations—including AI's limitations as a verification tool.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and reading informational text standards through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate text-based lateral reading with visual verification (reverse image search) to evaluate claims across formats.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative sources; assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The SIFT method provides a systematic approach to gathering information from multiple sources and assessing their strengths and limitations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research standards and inquiry skills through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats to address a question.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate text, images, and multiple perspectives to address verification questions—learning that reliable evaluation requires going outside the source.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple sources; assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Lateral reading teaches students to gather information about sources; explicit discussion of AI limitations teaches assessment of all tools, including AI.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English and research standards through practical verification techniques.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.8</div>
+                        <div class="standard-description">The student will find, evaluate, and select appropriate resources to create a research product.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn systematic approaches to evaluating resources: lateral reading, SIFT method, and reverse image search—skills that apply to any research product.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.8.c</div>
+                        <div class="standard-description">Evaluate the accuracy, quality, and validity of information.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The entire lesson focuses on evaluating accuracy and validity through verification techniques—teaching that evaluation requires investigating sources, not just reading content.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research standards through verification practice.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate multiple sources and formats—text, images, source reputation—to solve the verification problem.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources; assess the strengths and limitations of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn that assessing sources requires going outside them (lateral reading) and that all verification tools—including AI—have limitations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 addresses English language arts research and reading informational text standards through verification practice.
+                    </div>
+                    
+                    <h3>Reading Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate text sources, image verification tools, and AI assistance to address verification questions—embodying the principle "no information in isolation."</div>
+                    </div>
+                    
+                    <h3>Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, using advanced searches effectively; assess the usefulness of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Lateral reading is an advanced search strategy; students learn to assess source usefulness by investigating sources before investing time in their content.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 strongly aligns with research and reading informational text standards through systematic verification practice.
+                    </div>
+                    
+                    <h3>Reading Standards for Informational Text - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats (e.g., visually, quantitatively) as well as in words in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students integrate information from text sources (lateral reading), visual analysis (reverse image search), and AI assistance to solve the problem: "Is this claim reliable?" The lesson explicitly teaches that evaluation requires multiple sources and formats.</div>
+                    </div>
+                    
+                    <h3>Writing Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.7</div>
+                        <div class="standard-description">Conduct short as well as more sustained research projects to answer a question or solve a problem; narrow or broaden the inquiry when appropriate; synthesize multiple sources on the subject.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The verification challenge is a short research project: students apply SIFT to answer questions about claim reliability, synthesizing information from multiple sources.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.8</div>
+                        <div class="standard-description">Gather relevant information from multiple authoritative print and digital sources, using advanced searches effectively; assess the strengths and limitations of each source in terms of the task, purpose, and audience; integrate information into the text selectively to maintain the flow of ideas.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn advanced search strategies (lateral reading), assess source limitations (including AI's limitations), and integrate findings to make informed judgments about reliability.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.2</div>
+                        <div class="standard-description">Integrate multiple sources of information presented in diverse formats and media (e.g., visually, quantitatively, orally) in order to make informed decisions and solve problems, evaluating the credibility and accuracy of each source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The lesson teaches systematic approaches to evaluating credibility: lateral reading for source reputation, reverse image search for visual verification, SIFT for comprehensive claim evaluation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 strongly aligns with ISTE standards for digital citizenship, knowledge construction, and empowered learning.
+                    </div>
+                    
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology, including social interactions online or when using networked devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The lesson teaches ethical information behavior: verifying before sharing, withholding judgment when verification isn't possible, and taking responsibility for not spreading misinformation.</div>
+                    </div>
+                    
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.a</div>
+                        <div class="standard-description">Students plan and employ effective research strategies to locate information and other resources for their intellectual or creative pursuits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Lateral reading and SIFT are effective research strategies for verifying information—practical techniques students can apply to any intellectual pursuit.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The entire lesson focuses on evaluating accuracy and credibility—teaching that effective evaluation requires going outside the source (lateral reading) rather than just reading carefully.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.c</div>
+                        <div class="standard-description">Students curate information from digital resources using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students curate verification evidence—source reputation, image origins, multiple source coverage—to draw meaningful conclusions about reliability.</div>
+                    </div>
+                    
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.1.d</div>
+                        <div class="standard-description">Students understand the fundamental concepts of technology operations, demonstrate the ability to choose, use and troubleshoot current technologies and are able to transfer their knowledge to explore emerging technologies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students understand AI's fundamental capabilities and limitations for verification—learning to use AI as a thinking partner while recognizing it cannot replace external verification.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 aligns with CSTA standards addressing AI capabilities, impacts of computing, and responsible technology use.
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students evaluate how computing (AI, search engines, social media) impacts both the creation of misinformation and the tools for verification—"fighting fire with fire."</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students learn to use computational tools (search, reverse image search, AI) beneficially for verification while understanding their limitations and potential for misuse.</div>
+                    </div>
+                    
+                    <h3>Algorithms and Programming (AP)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students experience how AI drives search and analysis systems—and learn AI's limitations: "Alia is a thinking partner, not a fact-checker." AI can help strategize but cannot verify.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.6 strongly aligns with C3 Framework standards for evaluating sources, gathering information, and developing conclusions.
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The SIFT method systematically addresses origin (Trace), authority (Investigate), and corroborative value (Find better coverage). Lateral reading teaches source selection based on external evaluation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Lateral reading directly teaches this: search for what experts, fact-checkers, and neutral parties say about a source rather than evaluating content directly.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information directly and substantively from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> The "Find better coverage" step teaches students to identify when sources agree or conflict—using inconsistencies to refine judgments about reliability.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students construct arguments about claim reliability, using evidence from multiple sources (lateral reading, image verification, coverage comparison) while acknowledging when evidence is insufficient to draw conclusions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems; instances of such problems in multiple contexts; and challenges and opportunities faced by those trying to address these problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students use technical (how verification tools work), civic (why verification matters for democracy), and personal (building verification habits) lenses to understand the misinformation problem.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.6 Alignment:</strong> Students assess their own verification barriers (self-reflection), learn specific strategies (SIFT, lateral reading), and create personal verification commitments—individual action to address misinformation.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
